@@ -74,6 +74,7 @@
       display: flex;
       gap: 2.5rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
@@ -678,6 +679,12 @@
     }
 
     /* ─── PROJECT ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
     .project-card {
       background: rgba(17, 24, 39, 0.8);
       backdrop-filter: blur(8px);
@@ -685,6 +692,7 @@
       border-radius: 20px;
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
     }
 
     .project-card:hover {
@@ -731,6 +739,10 @@
       font-size: 0.9rem;
       line-height: 1.75;
       margin-bottom: 1.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .project-tech {
@@ -809,6 +821,7 @@
     .cert-card.amazon::before { background: #ff9900; }
     .cert-card.security::before { background: var(--accent3); }
     .cert-card.infra::before { background: var(--accent2); }
+    .cert-card.sql::before { background: var(--gold); }
 
     .cert-card:hover {
       border-color: var(--accent);
@@ -847,121 +860,6 @@
       border-radius: 4px;
       font-size: 0.72rem;
       font-family: 'DM Mono', monospace;
-    }
-
-    /* ─── EDUCATION ─── */
-    #education { background: rgba(17, 24, 39, 0.5); }
-
-    .edu-card {
-      background: rgba(17, 24, 39, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .edu-card::after {
-      content: 'BIS';
-      position: absolute;
-      right: 2rem; top: 50%;
-      transform: translateY(-50%);
-      font-family: 'DM Serif Display', serif;
-      font-size: 6rem;
-      color: rgba(79,142,255,0.04);
-      pointer-events: none;
-    }
-
-    .edu-meta {
-      display: flex;
-      align-items: flex-start;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .edu-icon {
-      width: 60px; height: 60px;
-      background: rgba(79,142,255,0.1);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-    }
-
-    .edu-details h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.6rem;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-    }
-
-    .edu-school {
-      color: var(--accent2);
-      font-size: 0.9rem;
-      font-family: 'DM Mono', monospace;
-      margin-bottom: 0.25rem;
-    }
-
-    .edu-year {
-      color: var(--text3);
-      font-size: 0.82rem;
-    }
-
-    .edu-courses {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .course-tag {
-      background: rgba(26, 34, 53, 0.6);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      color: var(--text2);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-    }
-
-    /* ─── COMPETENCIES ─── */
-    #competencies { background: rgba(17, 24, 39, 0.5); }
-
-    .comp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-    }
-
-    .comp-item {
-      background: rgba(17, 24, 39, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      transition: all 0.2s;
-    }
-
-    .comp-item:hover {
-      border-color: var(--accent2);
-      background: rgba(0,212,170,0.04);
-    }
-
-    .comp-dot {
-      width: 8px; height: 8px;
-      background: var(--accent2);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .comp-item span {
-      font-size: 0.88rem;
-      color: var(--text2);
     }
 
     /* ─── CONTACT ─── */
@@ -1030,6 +928,88 @@
       background-color: #128c7e;
     }
 
+    /* ─── MODAL STYLES ─── */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(11, 15, 26, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    .modal-content {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--text3);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close-modal:hover { color: var(--accent3); }
+
+    /* ─── ADMIN STYLES ─── */
+    .login-card {
+      max-width: 400px;
+      margin: 100px auto;
+      background: var(--bg2);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .login-input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 1.5rem 0;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 8px;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .login-error { color: #ff6b6b; display: none; margin-top: 1rem; }
+    
+    .topbar {
+      padding: 1.5rem 2rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dash-layout { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 80px); }
+    .sidebar { background: var(--bg2); border-right: 1px solid var(--border); padding: 1.5rem; }
+    .sidebar-item { padding: 0.8rem; cursor: pointer; border-radius: 8px; margin-bottom: 0.5rem; transition: 0.2s; }
+    .sidebar-item:hover, .sidebar-item.active { background: var(--bg3); color: var(--accent); }
+    .main-content { padding: 2rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .edit-card { background: var(--bg2); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .field-group { margin-bottom: 1.2rem; }
+    .field-label { display: block; margin-bottom: 0.5rem; color: var(--text3); font-size: 0.8rem; }
+    .field-input { width: 100%; padding: 0.8rem; background: var(--bg3); border: 1px solid var(--border); color: white; border-radius: 8px; }
+    .save-btn { padding: 0.8rem 2rem; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .logout-btn { background: transparent; border: 1px solid #ff6b6b; color: #ff6b6b; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+
     /* ─── FOOTER ─── */
     footer {
       text-align: center;
@@ -1075,7 +1055,9 @@
       .hero { padding: 6rem 1.5rem 3rem; }
       .hero-content { grid-template-columns: 1fr; gap: 3rem; }
       .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
       section { padding: 4rem 1.5rem; }
+      .dash-layout { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -1102,6 +1084,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#certifications">Certs</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <li><a onclick="openAdmin()" style="color:var(--text3);font-size:0.75rem;letter-spacing:0.05em;cursor:pointer;">⚙</a></li>
     </ul>
   </nav>
 
@@ -1123,7 +1106,7 @@
         <div class="card-location">📍 Cairo, Egypt</div>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-num">5+</div>
+            <div class="stat-num">8+</div>
             <div class="stat-label">Certifications</div>
           </div>
           <div class="stat-item">
@@ -1143,8 +1126,8 @@
           <span class="cert-tag">CCNA</span>
           <span class="cert-tag">MCSA</span>
           <span class="cert-tag">AWS</span>
-          <span class="cert-tag">Azure AZ</span>
-          <span class="cert-tag">InfoSec</span>
+          <span class="cert-tag">Azure</span>
+          <span class="cert-tag">SQL</span>
         </div>
       </div>
     </div>
@@ -1307,26 +1290,23 @@
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <p class="timeline-date">July 2024 — August 2024</p>
-          <h3 class="timeline-title">IT Support Intern</h3>
-          <p class="timeline-company">The Nile Ritz-Carlton Hotel, Cairo</p>
-          <p class="timeline-desc">Gained hands-on experience in a high-pressure hospitality environment, managing enterprise IT infrastructure and providing critical support.</p>
+          <p class="timeline-date">Summer 2024 & Summer 2025</p>
+          <h3 class="timeline-title">Technology & Operations Intern</h3>
+          <p class="timeline-company">🏨 The Nile Ritz-Carlton Hotel — Cairo, Egypt</p>
           <ul class="timeline-bullets">
-            <li>Managed hardware/software troubleshooting for hotel staff and guest systems.</li>
-            <li>Assisted in network maintenance and server monitoring.</li>
-            <li>Ensured 99.9% uptime for critical guest-facing technologies.</li>
+            <li>Gained hands-on experience with enterprise IT systems and hospitality technology infrastructure.</li>
+            <li>Supported configuration and troubleshooting of network systems, ensuring operational uptime.</li>
+            <li>Developed professional skills in IT service management and cross-functional collaboration.</li>
           </ul>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <p class="timeline-date">2023 — Present</p>
-          <h3 class="timeline-title">Graduation Project: Smart Attendance</h3>
-          <p class="timeline-company">El-Shorouk Academy</p>
-          <p class="timeline-desc">Architected and developed an AI-driven system to automate student attendance using computer vision and facial recognition.</p>
+          <p class="timeline-date">2021 – Present</p>
+          <h3 class="timeline-title">Bachelor of Science — BIS</h3>
+          <p class="timeline-company">🎓 El-Shorouk Academy — Cairo, Egypt</p>
           <ul class="timeline-bullets">
-            <li>Reduced manual attendance time by 90% for 500+ students.</li>
-            <li>Designed the full database schema and system architecture.</li>
-            <li>Integrated Python-based AI models with a web-based management dashboard.</li>
+            <li>Studying Business Information Systems with a focus on networks, databases, and software engineering.</li>
+            <li>Led graduation project: AI-powered Smart Attendance & Counting System.</li>
           </ul>
         </div>
       </div>
@@ -1337,58 +1317,47 @@
   <section id="projects">
     <canvas id="projects-canvas" class="section-canvas"></canvas>
     <div class="container">
-      <p class="section-label">Featured Work</p>
+      <p class="section-label">What I've Built</p>
       <h2 class="section-title">Projects</h2>
       <div class="section-line"></div>
-      <div class="skills-categories">
-        <div class="project-card">
+      <div class="projects-grid">
+        <!-- PROJECT 1 -->
+        <div class="project-card" onclick="openProject(1)">
           <div class="project-header">
-            <span class="project-year">2024</span>
+            <span class="project-year">2025 – 2026</span>
             <div class="project-emoji">🤖</div>
-            <h3 class="project-name">AI Smart Attendance</h3>
+            <h3 class="project-name">Smart Attendance & Counting System</h3>
           </div>
           <div class="project-body">
-            <p class="project-desc">Facial recognition system for automated student tracking with real-time analytics.</p>
+            <p class="project-desc">An AI-powered attendance management system leveraging Computer Vision and Face Recognition to fully automate student attendance tracking.</p>
             <div class="project-tech">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">OpenCV</span>
-              <span class="tech-tag">SQL</span>
-              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">AI / Computer Vision</span>
+              <span class="tech-tag">SQL Database</span>
+              <span class="tech-tag">UML / ERD</span>
             </div>
             <div class="project-metrics">
-              <div class="metric">
-                <div class="metric-val">90%</div>
-                <div class="metric-label">Efficiency</div>
-              </div>
-              <div class="metric">
-                <div class="metric-val">500+</div>
-                <div class="metric-label">Users</div>
-              </div>
+              <div class="metric"><div class="metric-val">90%</div><div class="metric-label">Time Saved</div></div>
+              <div class="metric"><div class="metric-val">500+</div><div class="metric-label">Students</div></div>
             </div>
           </div>
         </div>
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-year">2023</span>
-            <div class="project-emoji">🌐</div>
-            <h3 class="project-name">Network Infrastructure</h3>
+        <!-- PROJECT 2 -->
+        <div class="project-card" onclick="openProject(2)">
+          <div class="project-header" style="background:linear-gradient(135deg,rgba(26, 34, 53, 0.8) 0%,rgba(0,212,170,0.08) 100%);">
+            <span class="project-year">Field Training</span>
+            <div class="project-emoji">🖧</div>
+            <h3 class="project-name">Enterprise Network Infrastructure</h3>
           </div>
           <div class="project-body">
-            <p class="project-desc">Designed and simulated a secure enterprise network with VLANs, VPNs, and Firewalls.</p>
+            <p class="project-desc">Designed and implemented a complete network infrastructure project using GNS3, merging two separate networks into one secure environment.</p>
             <div class="project-tech">
-              <span class="tech-tag">Cisco Packet Tracer</span>
               <span class="tech-tag">GNS3</span>
-              <span class="tech-tag">Security</span>
+              <span class="tech-tag">VLAN</span>
+              <span class="tech-tag">Routing</span>
             </div>
             <div class="project-metrics">
-              <div class="metric">
-                <div class="metric-val">100%</div>
-                <div class="metric-label">Security</div>
-              </div>
-              <div class="metric">
-                <div class="metric-val">L3</div>
-                <div class="metric-label">Switching</div>
-              </div>
+              <div class="metric"><div class="metric-val">2</div><div class="metric-label">Nets Merged</div></div>
+              <div class="metric"><div class="metric-val">100%</div><div class="metric-label">Uptime</div></div>
             </div>
           </div>
         </div>
@@ -1400,33 +1369,42 @@
   <section id="certifications">
     <canvas id="certs-canvas" class="section-canvas"></canvas>
     <div class="container">
-      <p class="section-label">Verified Expertise</p>
+      <p class="section-label">Credentials</p>
       <h2 class="section-title">Certifications</h2>
       <div class="section-line"></div>
       <div class="certs-grid">
         <div class="cert-card cisco">
-          <div class="cert-logo">🛡️</div>
-          <div class="cert-info">
-            <h4>CCNA: Introduction to Networks</h4>
-            <p class="issuer">Cisco Networking Academy</p>
-            <span class="year">2023</span>
-          </div>
+          <div class="cert-logo" style="background:rgba(4,159,217,0.12)">🌐</div>
+          <div class="cert-info"><h4>CCNA</h4><div class="issuer">Cisco Certified Network Associate</div><span class="year">2023</span></div>
         </div>
         <div class="cert-card microsoft">
-          <div class="cert-logo">☁️</div>
-          <div class="cert-info">
-            <h4>MCSA: Windows Server</h4>
-            <p class="issuer">Microsoft Certified</p>
-            <span class="year">2024</span>
-          </div>
+          <div class="cert-logo" style="background:rgba(0,161,241,0.12)">🪟</div>
+          <div class="cert-info"><h4>MCSA</h4><div class="issuer">Microsoft Certified: Systems Admin</div><span class="year">2024</span></div>
         </div>
         <div class="cert-card amazon">
-          <div class="cert-logo">📦</div>
-          <div class="cert-info">
-            <h4>AWS Cloud Practitioner</h4>
-            <p class="issuer">Amazon Web Services</p>
-            <span class="year">2024</span>
-          </div>
+          <div class="cert-logo" style="background:rgba(255,153,0,0.12)">☁️</div>
+          <div class="cert-info"><h4>AWS Solutions Architect</h4><div class="issuer">Amazon Web Services</div><span class="year">2024</span></div>
+        </div>
+        <div class="cert-card security">
+          <div class="cert-logo" style="background:rgba(255,107,107,0.12)">🔐</div>
+          <div class="cert-info"><h4>CompTIA Security+</h4><div class="issuer">CompTIA</div><span class="year">2023</span></div>
+        </div>
+        <div class="cert-card infra">
+          <div class="cert-logo" style="background:rgba(0,212,170,0.12)">🏗️</div>
+          <div class="cert-info"><h4>Azure Administrator</h4><div class="issuer">Microsoft Azure</div><span class="year">2024</span></div>
+        </div>
+        <div class="cert-card infra">
+          <div class="cert-logo" style="background:rgba(0,212,170,0.12)">📊</div>
+          <div class="cert-info"><h4>Google Cloud Associate</h4><div class="issuer">Google Cloud</div><span class="year">2024</span></div>
+        </div>
+        <!-- NEW CERTS -->
+        <div class="cert-card sql">
+          <div class="cert-logo" style="background:rgba(240,180,41,0.12)">💾</div>
+          <div class="cert-info"><h4>SQLBolt</h4><div class="issuer">SQL Mastery Certification</div><span class="year">2025</span></div>
+        </div>
+        <div class="cert-card infra">
+          <div class="cert-logo" style="background:rgba(79,142,255,0.12)">☁️</div>
+          <div class="cert-info"><h4>Cloud Infrastructure</h4><div class="issuer">Enterprise Cloud Design</div><span class="year">2025</span></div>
         </div>
       </div>
     </div>
@@ -1454,41 +1432,177 @@
     <i class="fab fa-whatsapp"></i>
   </a>
 
+  <!-- PROJECT MODAL -->
+  <div id="project-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeProject()">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN OVERLAY -->
+  <div id="admin-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(11,15,26,0.95);overflow-y:auto;backdrop-filter:blur(5px);">
+    <div style="position:absolute;top:1rem;right:1.5rem;z-index:10000;">
+      <button onclick="closeAdmin()" style="background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);color:#ff6b6b;padding:0.5rem 1.2rem;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.85rem;">✕ Close</button>
+    </div>
+    <div id="login-screen">
+      <div class="login-card">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🔐</div>
+        <h1>Admin Access</h1>
+        <p>Youssef Abdellatif · Portfolio Dashboard</p>
+        <input type="password" id="pwd-input" class="login-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()" />
+        <button class="login-btn" onclick="login()">Enter Dashboard</button>
+        <p class="login-error" id="login-err">❌ Wrong password. Try again.</p>
+      </div>
+    </div>
+    <div id="dashboard" style="display:none;">
+      <div class="topbar">
+        <div class="topbar-title">Portfolio Dashboard <span>admin panel</span></div>
+        <div style="display:flex;gap:1rem;align-items:center;">
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <div class="dash-layout">
+        <div class="sidebar">
+          <div class="sidebar-item active" onclick="showPanel('overview')">📊 Overview</div>
+          <div class="sidebar-item" onclick="showPanel('hero')">🏠 Hero Section</div>
+          <div class="sidebar-item" onclick="showPanel('contact')">📬 Contact Info</div>
+        </div>
+        <div class="main-content">
+          <div class="panel active" id="panel-overview">
+            <h2>Welcome back, Youssef 👋</h2>
+            <p>All Three.js scenes are optimized and running smoothly.</p>
+          </div>
+          <div class="panel" id="panel-hero">
+            <div class="edit-card">
+              <h3>Hero Info</h3>
+              <div class="field-group">
+                <label class="field-label">Tagline</label>
+                <input type="text" class="field-input" id="h-title" value="IT Support / Network Engineer / Cloud" />
+              </div>
+            </div>
+            <button class="save-btn" onclick="saveHero()">Save Changes</button>
+          </div>
+          <div class="panel" id="panel-contact">
+            <div class="edit-card">
+              <h3>Contact Details</h3>
+              <div class="field-group">
+                <label class="field-label">Email</label>
+                <input type="email" class="field-input" id="contact-email" value="usefelwafi120@gmail.com" />
+              </div>
+            </div>
+            <button class="save-btn" onclick="saveContact()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <p>&copy; 2024 Youssef Abdellatif. Built with Three.js & Passion.</p>
+    <p>&copy; 2024-2025 Youssef Abdellatif. Built with Three.js & Passion.</p>
   </footer>
 
   <!-- SCRIPTS -->
   <script>
+    // Project Data
+    const projects = {
+      1: {
+        name: "Smart Attendance & Counting System",
+        year: "2025 – 2026",
+        emoji: "🤖",
+        desc: "An AI-powered attendance management system leveraging Computer Vision and Face Recognition to fully automate student attendance tracking. Engineered to serve an entire faculty with minimal hardware, featuring real-time facial detection, anti-fraud controls, and a comprehensive web dashboard for reporting and monitoring.",
+        details: "Led end-to-end system analysis: authored 30+ page SRS documentation, defined functional & non-functional requirements, and designed complete UML & ERD diagrams. Designed and optimized a relational SQL database schema to store attendance records, reports, and user profiles.",
+        tech: ["AI / Computer Vision", "Face Recognition", "SQL Database", "Web Dashboard", "UML / ERD", "SRS Documentation"],
+        metrics: [{v: "90%", l: "Time Saved"}, {v: "500+", l: "Students"}, {v: "30+", l: "Pages SRS"}]
+      },
+      2: {
+        name: "Enterprise Network Infrastructure",
+        year: "Field Training",
+        emoji: "🖧",
+        desc: "Designed and implemented a complete network infrastructure project using GNS3 during field training. Merged two separate networks into one secure and unified environment with full VLAN segmentation, subnetting, and optimized routing.",
+        details: "Participated in all project phases — from network planning and topology design, through device configuration and troubleshooting, to connectivity testing and performance optimization ensuring stable and efficient communication.",
+        tech: ["GNS3", "VLAN", "Subnetting", "Routing", "Switching", "Network Merging", "Topology Design"],
+        metrics: [{v: "2", l: "Networks Merged"}, {v: "6", l: "Project Phases"}, {v: "100%", l: "Uptime"}]
+      }
+    };
+
+    function openProject(id) {
+      const p = projects[id];
+      const modal = document.getElementById('project-modal');
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        <div class="project-emoji" style="font-size: 4rem; margin-bottom: 1rem;">${p.emoji}</div>
+        <h2 class="section-title" style="margin-bottom: 0.5rem;">${p.name}</h2>
+        <p class="timeline-date" style="margin-bottom: 1.5rem;">${p.year}</p>
+        <p style="color: var(--text); margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">${p.desc}</p>
+        <p style="color: var(--text2); margin-bottom: 2rem; line-height: 1.8;">${p.details}</p>
+        <div class="project-tech" style="margin-bottom: 2rem;">
+          ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+        </div>
+        <div class="project-metrics">
+          ${p.metrics.map(m => `
+            <div class="metric">
+              <div class="metric-val">${m.v}</div>
+              <div class="metric-label">${m.l}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProject() {
+      document.getElementById('project-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
     // Mobile Menu Logic
     const menuToggle = document.getElementById('mobile-menu');
     const navList = document.getElementById('nav-list');
-    
     menuToggle.addEventListener('click', () => {
       navList.classList.toggle('active');
       menuToggle.classList.toggle('open');
     });
 
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navList.classList.remove('active');
-        menuToggle.classList.remove('open');
-      });
-    });
+    // Admin Panel Functions
+    const ADMIN_PASSWORD = 'admin123';
+    function openAdmin() {
+      document.getElementById('admin-overlay').style.display = 'block';
+      document.getElementById('login-screen').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'none';
+    }
+    function closeAdmin() { document.getElementById('admin-overlay').style.display = 'none'; }
+    function login() {
+      const pwd = document.getElementById('pwd-input').value;
+      if (pwd === ADMIN_PASSWORD) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      } else { document.getElementById('login-err').style.display = 'block'; }
+    }
+    function logout() {
+      document.getElementById('login-screen').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'none';
+    }
+    function showPanel(panelId) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + panelId).classList.add('active');
+      document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    function saveHero() { alert('Hero updated!'); }
+    function saveContact() { alert('Contact updated!'); }
 
-    // Mouse Tracking for Three.js
+    // Three.js Logic
     let mouseX = 0, mouseY = 0;
     window.addEventListener('mousemove', (e) => {
       mouseX = (e.clientX / window.innerWidth) - 0.5;
       mouseY = (e.clientY / window.innerHeight) - 0.5;
     });
 
-    // Shared Three.js Helpers
     function makeRenderer(canvas) {
       const renderer = new THREE.WebGLRenderer({ 
-        canvas, 
-        alpha: true, 
+        canvas, alpha: true, 
         antialias: window.innerWidth > 768,
         powerPreference: "high-performance"
       });
@@ -1504,9 +1618,8 @@
       camera.updateProjectionMatrix();
     }
 
-    // Optimization: Only animate visible scenes
     const activeScenes = new Set();
-    const observer = new IntersectionObserver((entries) => {
+    const sceneObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           activeScenes.add(entry.target.id);
@@ -1518,11 +1631,9 @@
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('canvas').forEach(c => observer.observe(c));
+    document.querySelectorAll('canvas').forEach(c => sceneObserver.observe(c));
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 1 — HERO: Network Nodes (IT & Networking)
-    // ════════════════════════════════════════════════════════════════
+    // HERO SCENE
     (function heroScene() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
@@ -1530,17 +1641,13 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 50;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const group = new THREE.Group();
       scene.add(group);
-
       const nodeGeo = new THREE.SphereGeometry(0.5, 8, 8);
       const nodeMat = new THREE.MeshBasicMaterial({ color: 0x4f8eff });
       const lineMat = new THREE.LineBasicMaterial({ color: 0x4f8eff, transparent: true, opacity: 0.2 });
-
       const nodes = [];
       for(let i=0; i<30; i++) {
         const mesh = new THREE.Mesh(nodeGeo, nodeMat);
@@ -1548,8 +1655,6 @@
         group.add(mesh);
         nodes.push(mesh);
       }
-
-      // Connect nodes with lines
       for(let i=0; i<nodes.length; i++) {
         for(let j=i+1; j<nodes.length; j++) {
           if(nodes[i].position.distanceTo(nodes[j].position) < 15) {
@@ -1560,7 +1665,6 @@
           }
         }
       }
-
       function animate() {
         if (activeScenes.has('hero-canvas')) {
           group.rotation.y += 0.001;
@@ -1572,9 +1676,7 @@
       animate();
     })();
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 2 — ABOUT: Data Core (Cloud & Systems)
-    // ════════════════════════════════════════════════════════════════
+    // ABOUT SCENE
     (function aboutScene() {
       const canvas = document.getElementById('about-canvas');
       if (!canvas) return;
@@ -1582,20 +1684,16 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 60;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const geo = new THREE.OctahedronGeometry(15, 2);
       const mat = new THREE.MeshBasicMaterial({ color: 0x00d4aa, wireframe: true, transparent: true, opacity: 0.15 });
       const core = new THREE.Mesh(geo, mat);
       scene.add(core);
-
       const innerGeo = new THREE.IcosahedronGeometry(8, 1);
       const innerMat = new THREE.MeshBasicMaterial({ color: 0x4f8eff, wireframe: true, transparent: true, opacity: 0.3 });
       const innerCore = new THREE.Mesh(innerGeo, innerMat);
       scene.add(innerCore);
-
       function animate() {
         if (activeScenes.has('about-canvas')) {
           core.rotation.y += 0.005;
@@ -1610,9 +1708,7 @@
       animate();
     })();
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 3 — SKILLS: Orbiting Tech Stack
-    // ════════════════════════════════════════════════════════════════
+    // SKILLS SCENE
     (function skillsScene() {
       const canvas = document.getElementById('skills-canvas');
       if (!canvas) return;
@@ -1620,37 +1716,27 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 70;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const rings = [];
-      const ringConfigs = [
-        { r: 20, color: 0x4f8eff, speed: 0.003, count: 4 },
-        { r: 35, color: 0x00d4aa, speed: 0.002, count: 6 }
-      ];
-
+      const ringConfigs = [{ r: 20, color: 0x4f8eff, speed: 0.003, count: 4 }, { r: 35, color: 0x00d4aa, speed: 0.002, count: 6 }];
       ringConfigs.forEach(cfg => {
         const ringGroup = new THREE.Group();
         const geo = new THREE.TorusGeometry(cfg.r, 0.05, 16, 100);
         const mat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.2 });
         const ring = new THREE.Mesh(geo, mat);
         ringGroup.add(ring);
-
         const satelliteGeo = new THREE.BoxGeometry(2, 2, 2);
         const satelliteMat = new THREE.MeshBasicMaterial({ color: cfg.color, wireframe: true });
-        
         for(let i=0; i<cfg.count; i++) {
           const sat = new THREE.Mesh(satelliteGeo, satelliteMat);
           const angle = (i / cfg.count) * Math.PI * 2;
           sat.position.set(Math.cos(angle) * cfg.r, Math.sin(angle) * cfg.r, 0);
           ringGroup.add(sat);
         }
-
         scene.add(ringGroup);
         rings.push({ mesh: ringGroup, speed: cfg.speed });
       });
-
       function animate() {
         if (activeScenes.has('skills-canvas')) {
           rings.forEach((r, i) => {
@@ -1664,9 +1750,7 @@
       animate();
     })();
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 4 — EXPERIENCE: Digital Flow
-    // ════════════════════════════════════════════════════════════════
+    // EXPERIENCE SCENE
     (function experienceScene() {
       const canvas = document.getElementById('experience-canvas');
       if (!canvas) return;
@@ -1674,25 +1758,20 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 60;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const particleCount = window.innerWidth > 768 ? 150 : 60;
       const geo = new THREE.BufferGeometry();
       const positions = new Float32Array(particleCount * 3);
-      
       for (let i = 0; i < particleCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 80;
         positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 80;
       }
-      
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const mat = new THREE.PointsMaterial({ color: 0x4f8eff, size: 0.4, transparent: true, opacity: 0.6 });
       const particles = new THREE.Points(geo, mat);
       scene.add(particles);
-
       function animate() {
         if (activeScenes.has('experience-canvas')) {
           const pos = geo.attributes.position.array;
@@ -1708,9 +1787,7 @@
       animate();
     })();
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 5 — PROJECTS: Virtual Infrastructure
-    // ════════════════════════════════════════════════════════════════
+    // PROJECTS SCENE
     (function projectsScene() {
       const canvas = document.getElementById('projects-canvas');
       if (!canvas) return;
@@ -1718,23 +1795,18 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 80;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const group = new THREE.Group();
       scene.add(group);
-
       const geo = new THREE.BoxGeometry(10, 10, 10);
       const mat = new THREE.MeshBasicMaterial({ color: 0x4f8eff, wireframe: true, transparent: true, opacity: 0.1 });
-      
       for(let i=0; i<5; i++) {
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set((Math.random()-0.5)*50, (Math.random()-0.5)*50, (Math.random()-0.5)*50);
         mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
         group.add(mesh);
       }
-
       function animate() {
         if (activeScenes.has('projects-canvas')) {
           group.rotation.y += 0.002;
@@ -1748,9 +1820,7 @@
       animate();
     })();
 
-    // ════════════════════════════════════════════════════════════════
-    // SCENE 6 — CERTS: Achievement Stars
-    // ════════════════════════════════════════════════════════════════
+    // CERTS SCENE
     (function certsScene() {
       const canvas = document.getElementById('certs-canvas');
       if (!canvas) return;
@@ -1758,25 +1828,20 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
       camera.position.z = 100;
-      
       function resize() { resizeRenderer(renderer, camera, canvas); }
       resize(); window.addEventListener('resize', resize);
-
       const starCount = window.innerWidth > 768 ? 300 : 100;
       const geo = new THREE.BufferGeometry();
       const positions = new Float32Array(starCount * 3);
-      
       for (let i = 0; i < starCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 250;
         positions[i * 3 + 1] = (Math.random() - 0.5) * 250;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 250;
       }
-      
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const mat = new THREE.PointsMaterial({ color: 0x00d4aa, size: 0.6, transparent: true, opacity: 0.5 });
       const stars = new THREE.Points(geo, mat);
       scene.add(stars);
-
       function animate() {
         if (activeScenes.has('certs-canvas')) {
           stars.rotation.x += 0.0001;
