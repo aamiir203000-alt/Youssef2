@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef Abdellatif — IT & Network Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg2: #111827;
+      --bg3: #1a2235;
+      --surface: #1e2d47;
+      --border: rgba(100,160,255,0.12);
+      --accent: #4f8eff;
+      --accent2: #00d4aa;
+      --accent3: #ff6b6b;
+      --text: #e8edf5;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --gold: #f0b429;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── GRID BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(11,15,26,0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.82rem !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: #3a7ae8 !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .menu-toggle span {
+      width: 25px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .section-canvas.visible { 
+      opacity: 0.3;
+    }
+
+    section { 
+      position: relative;
+      min-height: 100vh;
+    }
+
+    section > .container,
+    section > * { 
+      position: relative; 
+      z-index: 2;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.2;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(79,142,255,0.1);
+      border: 1px solid rgba(79,142,255,0.25);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .hero-badge span { width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero-name .accent { color: var(--accent); }
+
+    .hero-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .hero-desc {
+      color: var(--text2);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #3a7ae8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(79,142,255,0.35);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ─── HERO RIGHT: STATS CARD ─── */
+    .hero-card {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text3);
+      font-size: 0.82rem;
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-item {
+      background: rgba(26, 34, 53, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      color: var(--text3);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cert-tag {
+      background: rgba(79,142,255,0.1);
+      border: 1px solid rgba(79,142,255,0.2);
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: rgba(17, 24, 39, 0.5); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .avatar-box {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 320px;
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(79,142,255,0.2);
+      cursor: pointer;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: 0.5s ease;
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 15, 26, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: 0.5s ease;
+      text-align: center;
+    }
+
+    .avatar-box:hover img {
+      transform: scale(1.1);
+      filter: blur(5px);
+    }
+
+    .avatar-box:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .overlay-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .overlay-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+      background: rgba(26, 34, 53, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-icon {
+      width: 30px;
+      height: 30px;
+      background: rgba(79,142,255,0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .about-text p {
+      color: var(--text2);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .lang-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .lang-chip {
+      background: rgba(26, 34, 53, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.82rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .lang-chip strong { color: var(--text); display: block; font-family: 'Outfit', sans-serif; }
+    .lang-chip span { color: var(--text3); }
+
+    /* ─── SKILLS ─── */
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-card-icon {
+      width: 44px; height: 44px;
+      background: rgba(79,142,255,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-tag {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text2);
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience { background: rgba(17, 24, 39, 0.5); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.5rem;
+      width: 14px; height: 14px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--bg2);
+      box-shadow: 0 0 0 4px rgba(79,142,255,0.15);
+    }
+
+    .timeline-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-company {
+      color: var(--text3);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-desc {
+      color: var(--text2);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .timeline-bullets {
+      margin-top: 1rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-bullets li {
+      color: var(--text2);
+      font-size: 0.88rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ─── PROJECT ─── */
+    .project-card {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(79,142,255,0.15);
+    }
+
+    .project-header {
+      background: linear-gradient(135deg, rgba(26, 34, 53, 0.8) 0%, rgba(79,142,255,0.08) 100%);
+      padding: 2rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .project-year {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text3);
+    }
+
+    .project-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .project-body {
+      padding: 1.8rem 2rem;
+    }
+
+    .project-desc {
+      color: var(--text2);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tag {
+      background: rgba(0,212,170,0.1);
+      border: 1px solid rgba(0,212,170,0.2);
+      color: var(--accent2);
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .project-metrics {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .metric {
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--text3);
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── CERTIFICATIONS ─── */
+    #certifications { background: rgba(17, 24, 39, 0.5); }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .cert-card {
+      background: rgba(11, 15, 26, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+    }
+
+    .cert-card.cisco::before { background: #049fd9; }
+    .cert-card.microsoft::before { background: #00a1f1; }
+    .cert-card.amazon::before { background: #ff9900; }
+    .cert-card.security::before { background: var(--accent3); }
+    .cert-card.infra::before { background: var(--accent2); }
+
+    .cert-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .cert-logo {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .cert-info h4 {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-info .issuer {
+      color: var(--text3);
+      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-info .year {
+      display: inline-block;
+      background: rgba(79,142,255,0.1);
+      color: var(--accent);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ─── EDUCATION ─── */
+    #education { background: rgba(17, 24, 39, 0.5); }
+
+    .edu-card {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card::after {
+      content: 'BIS';
+      position: absolute;
+      right: 2rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'DM Serif Display', serif;
+      font-size: 6rem;
+      color: rgba(79,142,255,0.04);
+      pointer-events: none;
+    }
+
+    .edu-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .edu-icon {
+      width: 60px; height: 60px;
+      background: rgba(79,142,255,0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .edu-details h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-school {
+      color: var(--accent2);
+      font-size: 0.9rem;
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-year {
+      color: var(--text3);
+      font-size: 0.82rem;
+    }
+
+    .edu-courses {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .course-tag {
+      background: rgba(26, 34, 53, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* ─── COMPETENCIES ─── */
+    #competencies { background: rgba(17, 24, 39, 0.5); }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .comp-item {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .comp-item:hover {
+      border-color: var(--accent2);
+      background: rgba(0,212,170,0.04);
+    }
+
+    .comp-dot {
+      width: 8px; height: 8px;
+      background: var(--accent2);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .comp-item span {
+      font-size: 0.88rem;
+      color: var(--text2);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: linear-gradient(135deg, rgba(11, 15, 26, 0.8) 0%, rgba(17, 24, 39, 0.8) 100%);
+      text-align: center;
+    }
+
+    .contact-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(79,142,255,0.15);
+    }
+
+    /* ─── WHATSAPP FLOATING BUTTON ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #25d366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #128c7e;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text3);
+      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.25s; }
+    .fade-in:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in:nth-child(4) { animation-delay: 0.55s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { 
+        position: fixed;
+        top: 0; right: -100%;
+        width: 70%; height: 100vh;
+        background: var(--bg2);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s;
+        z-index: 1000;
+      }
+      .nav-links.active { right: 0; }
+      .menu-toggle { display: flex; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      section { padding: 4rem 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .whatsapp-float { width: 50px; height: 50px; font-size: 25px; bottom: 20px; right: 20px; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Y.Abdellatif</div>
+    <div class="menu-toggle" id="mobile-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links" id="nav-list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge fade-in"><span></span> Open to Opportunities</div>
+        <h1 class="hero-name fade-in">Youssef<br><span class="accent">Abdellatif</span></h1>
+        <p class="hero-title fade-in">$ IT Support / Network Engineer / Cloud</p>
+        <p class="hero-desc fade-in">Results-driven Business Information Systems student with hands-on experience in IT support, network administration, and cloud computing. Building intelligent systems where infrastructure meets innovation.</p>
+        <div class="hero-btns fade-in">
+          <a href="#projects" class="btn-primary">View Projects →</a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-card fade-in">
+        <div class="card-location">📍 Cairo, Egypt</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2×</div>
+            <div class="stat-label">Internships</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Students Served</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">90%</div>
+            <div class="stat-label">Time Saved</div>
+          </div>
+        </div>
+        <div class="cert-list">
+          <span class="cert-tag">CCNA</span>
+          <span class="cert-tag">MCSA</span>
+          <span class="cert-tag">AWS</span>
+          <span class="cert-tag">Azure AZ</span>
+          <span class="cert-tag">InfoSec</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <canvas id="about-canvas" class="section-canvas"></canvas>
+    <div class="container">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="avatar-box">
+            <img src="profile.jpg" alt="Youssef Abdellatif" />
+            <div class="avatar-overlay">
+              <div class="overlay-title">Youssef Abdellatif</div>
+              <div class="overlay-text">
+                IT & Network Engineer specialized in Cloud Infrastructure and System Analysis.
+                <br><br>
+                <strong>Focus:</strong> Networking, Azure, AWS, Windows Server.
+              </div>
+            </div>
+          </div>
+          <div class="contact-pills">
+            <a href="mailto:usefelwafi120@gmail.com" class="contact-pill">
+              <div class="pill-icon">✉️</div>
+              usefelwafi120@gmail.com
+            </a>
+            <a href="tel:+201064543891" class="contact-pill">
+              <div class="pill-icon">📱</div>
+              +20 106 454 3891
+            </a>
+            <a href="https://linkedin.com/in/youssef-abdellatif-1a9174335" target="_blank" class="contact-pill">
+              <div class="pill-icon">🔗</div>
+              LinkedIn Profile
+            </a>
+          </div>
+        </div>
+        <div class="about-text">
+          <p>
+            I'm a <span class="highlight">Business Information Systems</span> student at El-Shorouk Academy, Cairo, combining deep technical expertise with a passion for building systems that scale. My work bridges the gap between enterprise IT infrastructure and modern AI-powered solutions.
+          </p>
+          <p>
+            With hands-on certifications from <span class="highlight">Cisco, Microsoft, and Amazon Web Services</span>, I bring practical knowledge across networking, cloud infrastructure, and Windows server environments — not just theory.
+          </p>
+          <p>
+            My graduation project, an <span class="highlight">AI-powered Smart Attendance System</span>, showcases my ability to architect full-stack solutions from database design and system analysis all the way to computer vision integration — reducing manual attendance time by 90% across 500+ students.
+          </p>
+          <p>
+            I've also had the privilege of interning at the <span class="highlight">Nile Ritz-Carlton Hotel</span>, gaining real-world exposure to enterprise-grade IT systems in a demanding 5-star environment.
+          </p>
+          <div class="lang-row">
+            <div class="lang-chip">
+              <strong>Arabic</strong>
+              <span>Native</span>
+            </div>
+            <div class="lang-chip">
+              <strong>English</strong>
+              <span>Professional</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <canvas id="skills-canvas" class="section-canvas"></canvas>
+    <div class="container">
+      <p class="section-label">What I Know</p>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="section-line"></div>
+      <div class="skills-categories">
+        <div class="skill-card">
+          <div class="skill-card-icon">🖧</div>
+          <h3>Networking</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">TCP/IP</span>
+            <span class="skill-tag">DNS</span>
+            <span class="skill-tag">DHCP</span>
+            <span class="skill-tag">LAN/WAN</span>
+            <span class="skill-tag">Switching</span>
+            <span class="skill-tag">Routing</span>
+            <span class="skill-tag">Network Protocols</span>
+            <span class="skill-tag">Troubleshooting</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">☁️</div>
+          <h3>Cloud Platforms</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Microsoft Azure</span>
+            <span class="skill-tag">Amazon AWS</span>
+            <span class="skill-tag">EC2</span>
+            <span class="skill-tag">S3</span>
+            <span class="skill-tag">VPC</span>
+            <span class="skill-tag">IAM</span>
+            <span class="skill-tag">Azure AD</span>
+            <span class="skill-tag">Cloud Monitoring</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🖥️</div>
+          <h3>Windows Server</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Windows Server</span>
+            <span class="skill-tag">Active Directory</span>
+            <span class="skill-tag">Group Policy</span>
+            <span class="skill-tag">Microsoft 365</span>
+            <span class="skill-tag">System Admin</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🗄️</div>
+          <h3>Databases</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Database Design</span>
+            <span class="skill-tag">ERD</span>
+            <span class="skill-tag">Query Writing</span>
+            <span class="skill-tag">Data Modeling</span>
+            <span class="skill-tag">Relational DBs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">📐</div>
+          <h3>System Analysis</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SRS Documentation</span>
+            <span class="skill-tag">UML</span>
+            <span class="skill-tag">Use Case Diagrams</span>
+            <span class="skill-tag">Business Analysis</span>
+            <span class="skill-tag">Requirements</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-icon">🔧</div>
+          <h3>IT Support</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Technical Troubleshooting</span>
+            <span class="skill-tag">Hardware Support</span>
+            <span class="skill-tag">Software Deployment</span>
+            <span class="skill-tag">User Training</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <canvas id="experience-canvas" class="section-canvas"></canvas>
+    <div class="container">
+      <p class="section-label">My Journey</p>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">July 2024 — August 2024</p>
+          <h3 class="timeline-title">IT Support Intern</h3>
+          <p class="timeline-company">The Nile Ritz-Carlton Hotel, Cairo</p>
+          <p class="timeline-desc">Gained hands-on experience in a high-pressure hospitality environment, managing enterprise IT infrastructure and providing critical support.</p>
+          <ul class="timeline-bullets">
+            <li>Managed hardware/software troubleshooting for hotel staff and guest systems.</li>
+            <li>Assisted in network maintenance and server monitoring.</li>
+            <li>Ensured 99.9% uptime for critical guest-facing technologies.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <p class="timeline-date">2023 — Present</p>
+          <h3 class="timeline-title">Graduation Project: Smart Attendance</h3>
+          <p class="timeline-company">El-Shorouk Academy</p>
+          <p class="timeline-desc">Architected and developed an AI-driven system to automate student attendance using computer vision and facial recognition.</p>
+          <ul class="timeline-bullets">
+            <li>Reduced manual attendance time by 90% for 500+ students.</li>
+            <li>Designed the full database schema and system architecture.</li>
+            <li>Integrated Python-based AI models with a web-based management dashboard.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <canvas id="projects-canvas" class="section-canvas"></canvas>
+    <div class="container">
+      <p class="section-label">Featured Work</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+      <div class="skills-categories">
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-year">2024</span>
+            <div class="project-emoji">🤖</div>
+            <h3 class="project-name">AI Smart Attendance</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Facial recognition system for automated student tracking with real-time analytics.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">Flask</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric">
+                <div class="metric-val">90%</div>
+                <div class="metric-label">Efficiency</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val">500+</div>
+                <div class="metric-label">Users</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-year">2023</span>
+            <div class="project-emoji">🌐</div>
+            <h3 class="project-name">Network Infrastructure</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Designed and simulated a secure enterprise network with VLANs, VPNs, and Firewalls.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Cisco Packet Tracer</span>
+              <span class="tech-tag">GNS3</span>
+              <span class="tech-tag">Security</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric">
+                <div class="metric-val">100%</div>
+                <div class="metric-label">Security</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val">L3</div>
+                <div class="metric-label">Switching</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <canvas id="certs-canvas" class="section-canvas"></canvas>
+    <div class="container">
+      <p class="section-label">Verified Expertise</p>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+      <div class="certs-grid">
+        <div class="cert-card cisco">
+          <div class="cert-logo">🛡️</div>
+          <div class="cert-info">
+            <h4>CCNA: Introduction to Networks</h4>
+            <p class="issuer">Cisco Networking Academy</p>
+            <span class="year">2023</span>
+          </div>
+        </div>
+        <div class="cert-card microsoft">
+          <div class="cert-logo">☁️</div>
+          <div class="cert-info">
+            <h4>MCSA: Windows Server</h4>
+            <p class="issuer">Microsoft Certified</p>
+            <span class="year">2024</span>
+          </div>
+        </div>
+        <div class="cert-card amazon">
+          <div class="cert-logo">📦</div>
+          <div class="cert-info">
+            <h4>AWS Cloud Practitioner</h4>
+            <p class="issuer">Amazon Web Services</p>
+            <span class="year">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="section-line" style="margin: 0 auto 3rem;"></div>
+        <p style="color: var(--text2); margin-bottom: 2rem;">I'm currently looking for new opportunities in IT Support, Network Engineering, or Cloud Administration. Feel free to reach out!</p>
+        <div class="contact-links">
+          <a href="mailto:usefelwafi120@gmail.com" class="contact-link">✉️ Email Me</a>
+          <a href="https://linkedin.com/in/youssef-abdellatif-1a9174335" target="_blank" class="contact-link">🔗 LinkedIn</a>
+          <a href="tel:+201064543891" class="contact-link">📱 Call Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP BUTTON -->
+  <a href="https://wa.me/201064543891" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>&copy; 2024 Youssef Abdellatif. Built with Three.js & Passion.</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile Menu Logic
+    const menuToggle = document.getElementById('mobile-menu');
+    const navList = document.getElementById('nav-list');
+    
+    menuToggle.addEventListener('click', () => {
+      navList.classList.toggle('active');
+      menuToggle.classList.toggle('open');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navList.classList.remove('active');
+        menuToggle.classList.remove('open');
+      });
+    });
+
+    // Mouse Tracking for Three.js
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    // Shared Three.js Helpers
+    function makeRenderer(canvas) {
+      const renderer = new THREE.WebGLRenderer({ 
+        canvas, 
+        alpha: true, 
+        antialias: window.innerWidth > 768,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      return renderer;
+    }
+
+    function resizeRenderer(renderer, camera, canvas) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    // Optimization: Only animate visible scenes
+    const activeScenes = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          activeScenes.add(entry.target.id);
+          entry.target.classList.add('visible');
+        } else {
+          activeScenes.delete(entry.target.id);
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('canvas').forEach(c => observer.observe(c));
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 1 — HERO: Network Nodes (IT & Networking)
+    // ════════════════════════════════════════════════════════════════
+    (function heroScene() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 50;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const nodeGeo = new THREE.SphereGeometry(0.5, 8, 8);
+      const nodeMat = new THREE.MeshBasicMaterial({ color: 0x4f8eff });
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x4f8eff, transparent: true, opacity: 0.2 });
+
+      const nodes = [];
+      for(let i=0; i<30; i++) {
+        const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+        mesh.position.set((Math.random()-0.5)*60, (Math.random()-0.5)*60, (Math.random()-0.5)*60);
+        group.add(mesh);
+        nodes.push(mesh);
+      }
+
+      // Connect nodes with lines
+      for(let i=0; i<nodes.length; i++) {
+        for(let j=i+1; j<nodes.length; j++) {
+          if(nodes[i].position.distanceTo(nodes[j].position) < 15) {
+            const points = [nodes[i].position, nodes[j].position];
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+            const line = new THREE.Line(lineGeo, lineMat);
+            group.add(line);
+          }
+        }
+      }
+
+      function animate() {
+        if (activeScenes.has('hero-canvas')) {
+          group.rotation.y += 0.001;
+          group.rotation.x += 0.0005;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 2 — ABOUT: Data Core (Cloud & Systems)
+    // ════════════════════════════════════════════════════════════════
+    (function aboutScene() {
+      const canvas = document.getElementById('about-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 60;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const geo = new THREE.OctahedronGeometry(15, 2);
+      const mat = new THREE.MeshBasicMaterial({ color: 0x00d4aa, wireframe: true, transparent: true, opacity: 0.15 });
+      const core = new THREE.Mesh(geo, mat);
+      scene.add(core);
+
+      const innerGeo = new THREE.IcosahedronGeometry(8, 1);
+      const innerMat = new THREE.MeshBasicMaterial({ color: 0x4f8eff, wireframe: true, transparent: true, opacity: 0.3 });
+      const innerCore = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(innerCore);
+
+      function animate() {
+        if (activeScenes.has('about-canvas')) {
+          core.rotation.y += 0.005;
+          innerCore.rotation.y -= 0.008;
+          camera.position.x += (mouseX * 10 - camera.position.x) * 0.02;
+          camera.position.y += (-mouseY * 10 - camera.position.y) * 0.02;
+          camera.lookAt(scene.position);
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 3 — SKILLS: Orbiting Tech Stack
+    // ════════════════════════════════════════════════════════════════
+    (function skillsScene() {
+      const canvas = document.getElementById('skills-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 70;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const rings = [];
+      const ringConfigs = [
+        { r: 20, color: 0x4f8eff, speed: 0.003, count: 4 },
+        { r: 35, color: 0x00d4aa, speed: 0.002, count: 6 }
+      ];
+
+      ringConfigs.forEach(cfg => {
+        const ringGroup = new THREE.Group();
+        const geo = new THREE.TorusGeometry(cfg.r, 0.05, 16, 100);
+        const mat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.2 });
+        const ring = new THREE.Mesh(geo, mat);
+        ringGroup.add(ring);
+
+        const satelliteGeo = new THREE.BoxGeometry(2, 2, 2);
+        const satelliteMat = new THREE.MeshBasicMaterial({ color: cfg.color, wireframe: true });
+        
+        for(let i=0; i<cfg.count; i++) {
+          const sat = new THREE.Mesh(satelliteGeo, satelliteMat);
+          const angle = (i / cfg.count) * Math.PI * 2;
+          sat.position.set(Math.cos(angle) * cfg.r, Math.sin(angle) * cfg.r, 0);
+          ringGroup.add(sat);
+        }
+
+        scene.add(ringGroup);
+        rings.push({ mesh: ringGroup, speed: cfg.speed });
+      });
+
+      function animate() {
+        if (activeScenes.has('skills-canvas')) {
+          rings.forEach((r, i) => {
+            r.mesh.rotation.z += r.speed;
+            r.mesh.rotation.x = Math.sin(Date.now() * 0.0005 + i) * 0.5;
+          });
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 4 — EXPERIENCE: Digital Flow
+    // ════════════════════════════════════════════════════════════════
+    (function experienceScene() {
+      const canvas = document.getElementById('experience-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 60;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const particleCount = window.innerWidth > 768 ? 150 : 60;
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 80;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 80;
+      }
+      
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({ color: 0x4f8eff, size: 0.4, transparent: true, opacity: 0.6 });
+      const particles = new THREE.Points(geo, mat);
+      scene.add(particles);
+
+      function animate() {
+        if (activeScenes.has('experience-canvas')) {
+          const pos = geo.attributes.position.array;
+          for (let i = 0; i < particleCount; i++) {
+            pos[i * 3 + 1] -= 0.15;
+            if (pos[i * 3 + 1] < -40) pos[i * 3 + 1] = 40;
+          }
+          geo.attributes.position.needsUpdate = true;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 5 — PROJECTS: Virtual Infrastructure
+    // ════════════════════════════════════════════════════════════════
+    (function projectsScene() {
+      const canvas = document.getElementById('projects-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 80;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const geo = new THREE.BoxGeometry(10, 10, 10);
+      const mat = new THREE.MeshBasicMaterial({ color: 0x4f8eff, wireframe: true, transparent: true, opacity: 0.1 });
+      
+      for(let i=0; i<5; i++) {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set((Math.random()-0.5)*50, (Math.random()-0.5)*50, (Math.random()-0.5)*50);
+        mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+        group.add(mesh);
+      }
+
+      function animate() {
+        if (activeScenes.has('projects-canvas')) {
+          group.rotation.y += 0.002;
+          camera.position.x += (mouseX * 6 - camera.position.x) * 0.02;
+          camera.position.y += (-mouseY * 3 - camera.position.y) * 0.02;
+          camera.lookAt(scene.position);
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ════════════════════════════════════════════════════════════════
+    // SCENE 6 — CERTS: Achievement Stars
+    // ════════════════════════════════════════════════════════════════
+    (function certsScene() {
+      const canvas = document.getElementById('certs-canvas');
+      if (!canvas) return;
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500);
+      camera.position.z = 100;
+      
+      function resize() { resizeRenderer(renderer, camera, canvas); }
+      resize(); window.addEventListener('resize', resize);
+
+      const starCount = window.innerWidth > 768 ? 300 : 100;
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(starCount * 3);
+      
+      for (let i = 0; i < starCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 250;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 250;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 250;
+      }
+      
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({ color: 0x00d4aa, size: 0.6, transparent: true, opacity: 0.5 });
+      const stars = new THREE.Points(geo, mat);
+      scene.add(stars);
+
+      function animate() {
+        if (activeScenes.has('certs-canvas')) {
+          stars.rotation.x += 0.0001;
+          stars.rotation.y += 0.0002;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>
